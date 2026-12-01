@@ -3,6 +3,13 @@ import { assertSupportedJsonSchema } from '@deepseek-ai/dsh-tools'
 import { jsonSchemaToTs } from '@deepseek-ai/dsh-tool-executor-ptc'
 import { assert, test, report } from './lib/harness.mjs'
 import { PTC_TOOLS, PARAMETERS, OUTPUT } from '../lib/ptc/contract.js'
+import { SDK_CAPABILITIES } from '../lib/capabilities/sdk.js'
+
+await test('the loader description teaches a JSON-safe direct receipt', () => {
+  const loader = SDK_CAPABILITIES[0]
+  assert.match(loader.description, /whole loader receipt.*output API/)
+  assert.match(loader.description, /omit absent fields or use null/)
+})
 
 await test('both PTC arguments and outputs render real SDK shapes, never unknown', () => {
   for (const tool of PTC_TOOLS) {
